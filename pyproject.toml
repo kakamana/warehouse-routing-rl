@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "warehouse-rl"
+version = "0.1.0"
+description = "Warehouse Picker Routing RL — DQN/PPO vs OR-Tools VRP"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy",
+  "pandas",
+  "scipy",
+  "scikit-learn>=1.4",
+  "matplotlib",
+  "seaborn",
+  "networkx",
+  "gymnasium>=0.29",
+  "stable-baselines3>=2.3",
+  "joblib",
+  "pyarrow",
+  "fastapi",
+  "uvicorn[standard]",
+  "pydantic>=2",
+  "mlflow",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest",
+  "httpx",
+  "ruff",
+  "jupyterlab",
+  "nbformat",
+  "ortools",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
